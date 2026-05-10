@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bryan Jay | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">BryanDev</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a> 
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Me</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="animate-text">Hi, I'm <span>Bryan Jay Otacan</span></h1>
+                <p class="animate-text delay-1">IT Student | Web Developer </p>
+                <p class="animate-text delay-1">I am a dedicated Information Technology student with a passion for coding and problem-solving. I am currently pursuing my degree and focusing on web development technologies.</p>
+            </p>
+                
+                <a href="projects.html" class="btn animate-text delay-2">View My Works</a>
+                <a href="resume.pdf" class="btn animate-text delay-2"> ↓ Download Resume</a>
+            </div>
+            
+            <img src="bry.jpg" alt="Profile Picture" class="profile-pic animate-text delay-3">
+        </div>
+    </div>
+       
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-container" id="bgContainer"></div>
+
+    <script>
+        const bgContainer = document.getElementById('bgContainer');
+        
+        
+        const symbols = [
+            '{ }', '< >', '( )', '[ ]', '/ *', '* /',
+            '//', '/*', '*/', '&&', '||', '==',
+            '===', '=>', '::', '++', '--', '!=',
+            'API', 'DB', 'SQL', 'JS', 'HTML', 'CSS',
+            'Python', 'Java', 'React', 'Node', 'Git',
+            '0', '1', '||', '&&', 'return', 'void',
+            'int', 'float', 'char', 'class', 'def',
+        ];
+
+        // Create floating elements
+        for (let i = 0; i < 40; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (15 + Math.random() * 15) + 's';
+            element.style.animationDelay = (Math.random() * 10) + 's';
+            element.style.fontSize = (1 + Math.random() * 2.5) + 'rem';
+            element.style.opacity = 0.05 + Math.random() * 0.2;
+            
+            // Random starting position for variety
+            element.style.top = Math.random() * 100 + 'vh';
+            
+            bgContainer.appendChild(element);
+        }
+
+        // MOUSE HOVER INTERACTION - Elements move away from cursor
+        document.addEventListener('mousemove', (e) => {
+            const elements = document.querySelectorAll('.floating-element');
+            
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const elX = rect.left + rect.width / 2;
+                const elY = rect.top + rect.height / 2;
+                
+                const distanceX = e.clientX - elX;
+                const distanceY = e.clientY - elY;
+                const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                
+                // If mouse is close (within 150px), push element away
+                if (distance < 150) {
+                    const pushX = (150 - distance) * (distanceX / distance) * -0.5;
+                    const pushY = (distance > 0 ? (150 - distance) * (distanceY / distance) * -0.5 : 0);
+                    el.style.transform = `translate(${pushX}px, ${pushY}px) scale(1.2)`;
+                    el.style.color = 'rgba(0, 210, 255, b0.6)';
+                } else {
+                    el.style.transform = '';
+                    el.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</body>
+</html>

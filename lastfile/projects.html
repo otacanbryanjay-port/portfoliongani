@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Stacks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">BryanDev</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Me</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="animate-text">Stacks</h2>
+        <div class="project-grids">
+            
+            <div class="project-cards animate-text delay-1">
+                <h3 class="ht">Hyperlink Text M.L</h3>
+                <img class="html" src="skills/html-5.png" alt="">
+                <p><span class="bar bar1"></span>97% Html Expert</p>
+            
+            </div>
+            
+            <div class="project-cards animate-text delay-2">
+                <h3 class="ht">JavaScript</h3>
+                <img class="js" src="skills/java-script.png" alt="">
+                <p><span class="bar bar2"></span>89% JavaScript Expert</p>
+            </div>
+            
+            <div class="project-cards animate-text delay-3">
+                <h3 class="ht">Python</h3>
+                <img class="python" src="skills/python.png" alt="">
+                <p><span class="bar bar3"></span>98% Python Expert</p>
+            </div>
+
+            <div class="project-cards animate-text delay-4">
+                <h3 class="ht">Java</h3>
+                <img class="java" src="skills/java.png" alt="">
+                <p><span class="bar bar4"></span>87% Java Expert</p>
+            </div>
+            
+        </div>
+        <div class="project-gridss">
+            
+            <div class="project-card animate-text delay-1">
+                <h3 class="ht">SQL / Database Management</h3>
+                <img class="SQL" src="skills/sql.png" alt="">
+                <p><span class="bar bar4"></span>97% SQL / Database Manage. Expert</p>
+            </div>
+
+            <div class="project-card animate-text delay-2">
+                <h3 class="ht">C++</h3>
+                <img class="c" src="skills/c-.png" alt="">
+                <p><span class="bar bar5"></span>75% C++ Expert</p>
+            </div>
+
+            <div class="project-card animate-text delay-3">
+                <h3 class="ht">PHP</h3>
+                <img class="php" src="skills/php.png" alt="">
+                <p><span class="bar bar6"></span>90% PHP Expert</p>
+            </div>
+
+            
+            
+        </div>
+        <script src="script.js"></script>
+    </div>
+
+    <div class="containers">
+        <h2 class="animate-text">Technical Skills</h2>
+        <div class="project-grids">
+            
+            <div class="project-card animate-text delay-1">
+                <img class="Front-end" src="stacks/ux-design.png" alt="">
+                <h3>Front-end development</h3>
+            </div>
+
+            <div class="project-card animate-text delay-2">
+                <img class="pro" src="stacks/problem-solving-skills.png" alt="">
+                <h3>Problem-Solving</h3>
+            </div>
+
+            <div class="project-card animate-text delay-3">
+                <img class="adap" src="stacks/adaptation.png" alt="">
+                <h3>Adaptability</h3>
+            </div>
+
+            <div class="project-card animate-text delay-4">
+                <img class="critical" src="stacks/decision.png" alt="">
+                <h3>Critical Thinking</h3>
+            </div>
+
+
+        </div>
+        <div class="project-gridss">
+            <div class="project-card animate-text delay-1">
+                <img class="flex" src="stacks/flexibility (1).png" alt="">
+                <h3>flexibility</h3>
+            </div>
+
+            <div class="project-card animate-text delay-2">
+                <img class="com" src="stacks/interpersonal-skills.png" alt="">
+                <h3>Communication</h3>
+            </div>
+
+            <div class="project-card animate-text delay-3">
+                <img class="debug" src="stacks/debug.png" alt="">
+                <h3>Debugging Skills</h3>
+            </div>
+
+            <div class="project-card animate-text delay-4">
+                <img class="tim" src="stacks/time-management-skill.png" alt="">
+                <h3>Time Management</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="containersss">
+        <h2 class="animate-text">Projects</h2>
+        <div class="content-boxssss animate-text delay-1">
+            <p class="Scramble">Scramble Game</p>
+            <br>
+            <br>
+            <p><span class="SN">Programming Language Use:</span><span class="sn">Python</span></p>
+            <p><span class="add">Published Date / Year:</span><span class="adds">2024</span></p>
+            <img class="scram" src="game.jpg" alt="">
+            <a href="Word Scramble.py"><button class="code">View Project Code</button></a>
+            <br>
+            <br>
+            <p class="hons">A Scramble Game in Python is a simple word game in which <br>
+                the letters of a word are scrambled and the player has to <br> guess
+                 the correct word. Python programming language is <br> used by
+                 this program to scramble the letters, accept an answer <br> from the
+                  player and check for correctness. This type of game is <br>
+                  educational and fun as it help expand vocabulary, spelling and <br>
+                  thinking skills in addition to teaching the basic programming <br>
+                  ideas like loops, condition and string.</p>
+            <br>
+            <br>
+            <br>
+            <br>
+            
+            
+
+
+        </div>
+
+    </div>
+   
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-container" id="bgContainer"></div>
+
+    <script>
+        const bgContainer = document.getElementById('bgContainer');
+        
+        // Developer symbols
+        const symbols = [
+            '{ }', '< >', '( )', '[ ]', '/ *', '* /',
+            '//', '/*', '*/', '&&', '||', '==',
+            '===', '=>', '::', '++', '--', '!=',
+            'API', 'DB', 'SQL', 'JS', 'HTML', 'CSS',
+            'Python', 'Java', 'React', 'Node', 'Git',
+            '0', '1', '||', '&&', 'return', 'void',
+            'int', 'float', 'char', 'class', 'def'
+        ];
+
+        // Create floating elements
+        for (let i = 0; i < 40; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (15 + Math.random() * 15) + 's';
+            element.style.animationDelay = (Math.random() * 10) + 's';
+            element.style.fontSize = (1 + Math.random() * 2.5) + 'rem';
+            element.style.opacity = 0.05 + Math.random() * 0.2;
+            
+            // Random starting position for variety
+            element.style.top = Math.random() * 100 + 'vh';
+            
+            bgContainer.appendChild(element);
+        }
+
+        // MOUSE HOVER INTERACTION - Elements move away from cursor
+        document.addEventListener('mousemove', (e) => {
+            const elements = document.querySelectorAll('.floating-element');
+            
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const elX = rect.left + rect.width / 2;
+                const elY = rect.top + rect.height / 2;
+                
+                const distanceX = e.clientX - elX;
+                const distanceY = e.clientY - elY;
+                const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                
+                // If mouse is close (within 150px), push element away
+                if (distance < 150) {
+                    const pushX = (150 - distance) * (distanceX / distance) * -0.5;
+                    const pushY = (distance > 0 ? (150 - distance) * (distanceY / distance) * -0.5 : 0);
+                    el.style.transform = `translate(${pushX}px, ${pushY}px) scale(1.2)`;
+                    el.style.color = 'rgba(0, 210, 255, 0.6)';
+                } else {
+                    el.style.transform = '';
+                    el.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

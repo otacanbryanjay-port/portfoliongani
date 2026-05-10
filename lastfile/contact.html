@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">BryanDev</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Me</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="animate-text">Get In Touch</h2>
+        <div class="content-box animate-text delay-1">
+            <div class="contact-container">
+                <div class="contact-box">
+                    <h2 class="heading">Let's <span>Work Together</span></h2>
+                        <p class="desc">I am always open to new opportunities and collaborations. Whether you have a project in mind or just want to connect, feel free to reach out to me. Let's create something amazing together!</p>
+            <div class="contact-detail">
+                <br>
+                <br>
+        <div class="project-grid">
+                <div class="project-card animate-text delay-1">
+                <img  class="phones" src="icons/phone.svg" alt="phones">
+                <div>
+                    <p class="phone">Phone Number: </p>
+                    <p >09616144390</p>
+                </div>
+                </div>
+        
+            <br>
+            <div class="contact-detail">
+                
+                <div class="project-card animate-text delay-2">
+                    <img class="enves" src="icons/enve.svg" alt="">
+                    <p class="enve">Email:</p>
+                    <p>bryanjaynagacotacan@gmail.com</p>
+                </div>
+                </div>
+            
+          
+            <br>
+
+            <div class="contact-detail">
+                
+                <div class="project-card animate-text delay-3">
+                    <img class="houses" src="icons/house.svg" alt="">
+                    <p class="house">Address:</p>
+                    <p> Mauswagon, Laguindingan, Misamis Oriental (9019)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+            <br>
+            <br>
+            <form class="form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message"></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+            <p class="con">Connect With Me:</p>
+        
+            <a href="https://www.facebook.com/share/1KfL3eVrsi/"><img class="fb" src="contact/fb.png" alt="fb"><p class="fbtext1">Bryan Jay Otacan</p></a>
+            <a href="https://www.instagram.com/mr.bjay_?igsh=NnFnNm4yczA2emlv"><img class="ins" src="contact/instagram.png" alt=""><p class="inst">mr.bjay_</p></a>
+            <a href="https://www.tiktok.com/@brrrryyyan?_r=1&_t=ZS-969dXDU4Jqz"><img class="tik" src="contact/tik.png" alt=""><p class="tikt">Bryan__</p></a>
+        </div>
+    </div>
+    
+
+
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-container" id="bgContainer"></div>
+
+    <script>
+        const bgContainer = document.getElementById('bgContainer');
+        
+        // Developer symbols
+        const symbols = [
+            '{ }', '< >', '( )', '[ ]', '/ *', '* /',
+            '//', '/*', '*/', '&&', '||', '==',
+            '===', '=>', '::', '++', '--', '!=',
+            'API', 'DB', 'SQL', 'JS', 'HTML', 'CSS',
+            'Python', 'Java', 'React', 'Node', 'Git',
+            '0', '1', '||', '&&', 'return', 'void',
+            'int', 'float', 'char', 'class', 'def'
+        ];
+
+        // Create floating elements
+        for (let i = 0; i < 40; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (15 + Math.random() * 15) + 's';
+            element.style.animationDelay = (Math.random() * 10) + 's';
+            element.style.fontSize = (1 + Math.random() * 2.5) + 'rem';
+            element.style.opacity = 0.05 + Math.random() * 0.2;
+            
+            // Random starting position for variety
+            element.style.top = Math.random() * 100 + 'vh';
+            
+            bgContainer.appendChild(element);
+        }
+
+        // MOUSE HOVER INTERACTION - Elements move away from cursor
+        document.addEventListener('mousemove', (e) => {
+            const elements = document.querySelectorAll('.floating-element');
+            
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const elX = rect.left + rect.width / 2;
+                const elY = rect.top + rect.height / 2;
+                
+                const distanceX = e.clientX - elX;
+                const distanceY = e.clientY - elY;
+                const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                
+                // If mouse is close (within 150px), push element away
+                if (distance < 150) {
+                    const pushX = (150 - distance) * (distanceX / distance) * -0.5;
+                    const pushY = (distance > 0 ? (150 - distance) * (distanceY / distance) * -0.5 : 0);
+                    el.style.transform = `translate(${pushX}px, ${pushY}px) scale(1.2)`;
+                    el.style.color = 'rgba(0, 210, 255, 0.6)';
+                } else {
+                    el.style.transform = '';
+                    el.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
